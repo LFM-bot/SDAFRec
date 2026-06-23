@@ -1,0 +1,462 @@
+2026-06-09 22:43:59 INFO     log save at : log/Cloth/MDoE4SR_V2-seed2026-l21e-4-factor-align-bete0.1_1.log
+2026-06-09 22:43:59 INFO     model save at: save/MDoE4SR_V2-Cloth-seed2026-l21e-4-factor-align-bete0.1-2026-06-09_22-43-59.pth
+2026-06-09 22:44:00 INFO     [1] Model Hyper-Parameter ---------------------
+2026-06-09 22:44:00 INFO     model: MDoE4SR_V2
+2026-06-09 22:44:00 INFO     model_type: MULTIMODAL
+2026-06-09 22:44:00 INFO     embed_size: 64
+2026-06-09 22:44:00 INFO     lamda: 0.1
+2026-06-09 22:44:00 INFO     beta: 0.1
+2026-06-09 22:44:00 INFO     num_expert: 2
+2026-06-09 22:44:00 INFO     n_layers: 1
+2026-06-09 22:44:00 INFO     kernel_size: 7
+2026-06-09 22:44:00 INFO     num_bands: 6
+2026-06-09 22:44:00 INFO     freq_dropout_prob: 0.4
+2026-06-09 22:44:00 INFO     l2_norm: False
+2026-06-09 22:44:00 INFO     temperature: 1.0
+2026-06-09 22:44:00 INFO     ffn_hidden: 256
+2026-06-09 22:44:00 INFO     num_blocks: 2
+2026-06-09 22:44:00 INFO     num_heads: 2
+2026-06-09 22:44:00 INFO     hidden_dropout: 0.5
+2026-06-09 22:44:00 INFO     attn_dropout: 0.5
+2026-06-09 22:44:00 INFO     layer_norm_eps: 1e-12
+2026-06-09 22:44:00 INFO     initializer_range: 0.02
+2026-06-09 22:44:00 INFO     loss_type: CE
+2026-06-09 22:44:00 INFO     [2] Experiment Hyper-Parameter ----------------
+2026-06-09 22:44:00 INFO     [2-1] data hyper-parameter --------------------
+2026-06-09 22:44:00 INFO     dataset: Cloth
+2026-06-09 22:44:00 INFO     item_id_pad: 0
+2026-06-09 22:44:00 INFO     data_aug: True
+2026-06-09 22:44:00 INFO     seq_filter_len: 0
+2026-06-09 22:44:00 INFO     if_filter_target: False
+2026-06-09 22:44:00 INFO     max_len: 50
+2026-06-09 22:44:00 INFO     do_test_with_eval: False
+2026-06-09 22:44:00 INFO     [2-2] pretraining hyper-parameter -------------
+2026-06-09 22:44:00 INFO     do_pretraining: False
+2026-06-09 22:44:00 INFO     pretraining_task: MISP
+2026-06-09 22:44:00 INFO     pretraining_epoch: 10
+2026-06-09 22:44:00 INFO     pretraining_batch: 512
+2026-06-09 22:44:00 INFO     pretraining_lr: 0.001
+2026-06-09 22:44:00 INFO     pretraining_l2: 0.0
+2026-06-09 22:44:00 INFO     [2-3] training hyper-parameter ----------------
+2026-06-09 22:44:00 INFO     epoch_num: 100
+2026-06-09 22:44:00 INFO     train_batch: 2048
+2026-06-09 22:44:00 INFO     clip_grad_norm: True
+2026-06-09 22:44:00 INFO     learning_rate: 0.001
+2026-06-09 22:44:00 INFO     l2: 0.0001
+2026-06-09 22:44:00 INFO     patience: 10
+2026-06-09 22:44:00 INFO     device: cuda:3
+2026-06-09 22:44:00 INFO     num_worker: 0
+2026-06-09 22:44:00 INFO     seed: 2026
+2026-06-09 22:44:00 INFO     [2-4] evaluation hyper-parameter --------------
+2026-06-09 22:44:00 INFO     split_type: valid_and_test
+2026-06-09 22:44:00 INFO     split_mode: LS
+2026-06-09 22:44:00 INFO     eval_mode: full
+2026-06-09 22:44:00 INFO     metric: ['hit', 'ndcg', 'mrr']
+2026-06-09 22:44:00 INFO     k: [5, 10, 20, 50]
+2026-06-09 22:44:00 INFO     valid_metric: ndcg@10
+2026-06-09 22:44:00 INFO     eval_batch: 512
+2026-06-09 22:44:00 INFO     mask_history: True
+2026-06-09 22:44:00 INFO     test_device: cuda:0
+2026-06-09 22:44:00 INFO     [2-5] save hyper-parameter --------------------
+2026-06-09 22:44:00 INFO     log_save: log
+2026-06-09 22:44:00 INFO     save: save
+2026-06-09 22:44:00 INFO     model_saved: None
+2026-06-09 22:44:00 INFO     [3] Data Statistic ----------------------------
+2026-06-09 22:44:00 INFO     dataset: Cloth
+2026-06-09 22:44:00 INFO     user number: 39387
+2026-06-09 22:44:00 INFO     item number: 23033
+2026-06-09 22:44:00 INFO     average seq length: 7.0754
+2026-06-09 22:44:00 INFO     density: 0.0003 sparsity: 0.9997
+2026-06-09 22:44:00 INFO     data after augmentation:
+2026-06-09 22:44:00 INFO     train samples: 160516	eval samples: 39387	test samples: 39387
+2026-06-09 22:44:00 INFO     [1] Model Architecture ------------------------
+2026-06-09 22:44:00 INFO     total parameters: 38390679
+2026-06-09 22:44:00 INFO     MDoE4SR_V2(
+  (cross_entropy): CrossEntropyLoss()
+  (id_embedding_table): Embedding(23034, 64, padding_idx=0)
+  (id_position_embedding): Embedding(50, 64)
+  (id_layer_norm): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+  (id_input_dropout): Dropout(p=0.5, inplace=False)
+  (emb_norm_layer): EmbNormalize()
+  (trm_encoder): TransformerEncoder(
+    (layer): ModuleList(
+      (0-1): 2 x TransformerLayer(
+        (multi_head_attention): MultiHeadAttention(
+          (query): Linear(in_features=64, out_features=64, bias=True)
+          (key): Linear(in_features=64, out_features=64, bias=True)
+          (value): Linear(in_features=64, out_features=64, bias=True)
+          (softmax): Softmax(dim=-1)
+          (attn_dropout): Dropout(p=0.5, inplace=False)
+          (dense): Linear(in_features=64, out_features=64, bias=True)
+          (LayerNorm): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+          (out_dropout): Dropout(p=0.5, inplace=False)
+        )
+        (feed_forward): FeedForward(
+          (dense_1): Linear(in_features=64, out_features=256, bias=True)
+          (dense_2): Linear(in_features=256, out_features=64, bias=True)
+          (LayerNorm): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+          (dropout): Dropout(p=0.5, inplace=False)
+        )
+      )
+    )
+  )
+  (text_attention): TokenAttention(
+    (attention_layer): Sequential(
+      (0): Linear(in_features=64, out_features=64, bias=True)
+      (1): SimpleGate()
+      (2): Linear(in_features=32, out_features=1, bias=True)
+    )
+  )
+  (image_attention): TokenAttention(
+    (attention_layer): Sequential(
+      (0): Linear(in_features=64, out_features=64, bias=True)
+      (1): SimpleGate()
+      (2): Linear(in_features=32, out_features=1, bias=True)
+    )
+  )
+  (id2text_proj): Linear(in_features=64, out_features=64, bias=True)
+  (id2image_proj): Linear(in_features=64, out_features=64, bias=True)
+  (text_gate): Sequential(
+    (0): Linear(in_features=64, out_features=64, bias=True)
+    (1): SiLU()
+    (2): Linear(in_features=64, out_features=2, bias=True)
+  )
+  (image_gate): Sequential(
+    (0): Linear(in_features=64, out_features=64, bias=True)
+    (1): SiLU()
+    (2): Linear(in_features=64, out_features=2, bias=True)
+  )
+  (text_experts): ModuleList(
+    (0): CrossModalGlobalFilterBlock(
+      (gfm_encoder): CrossModalGFMEncoder(
+        (layer): ModuleList(
+          (0): CrossModalGFMLayer(
+            (filterlayer): CM_GFMFilterLayer(
+              (out_dropout): Dropout(p=0.4, inplace=False)
+              (LayerNorm): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+              (freq_conv_encoder): Sequential(
+                (0): Conv1d(64, 64, kernel_size=(7,), stride=(1,), padding=(3,), padding_mode=reflect)
+                (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (intermediate): Intermediate(
+              (dense_1): Linear(in_features=64, out_features=256, bias=True)
+              (dense_2): Linear(in_features=256, out_features=64, bias=True)
+              (LayerNorm): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+              (dropout): Dropout(p=0.0, inplace=False)
+            )
+            (dropout): Dropout(p=0.0, inplace=False)
+            (LayerNorm): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+          )
+        )
+      )
+      (freq_conv_encoder): Sequential(
+        (0): Conv1d(64, 64, kernel_size=(7,), stride=(1,), padding=(3,), padding_mode=reflect)
+        (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+      (LayerNorm): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+      (dropout): Dropout(p=0.0, inplace=False)
+    )
+    (1): CrossModalLocalFilterBlock(
+      (lfm_encoder): CrossModalLFMEncoder(
+        (layer): ModuleList(
+          (0): CrossModalLFMLayer(
+            (filterlayer): CM_LFMfilterLayer(
+              (out_dropout): Dropout(p=0.4, inplace=False)
+              (LayerNorm): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+              (LFMgate): LFMGate(
+                (gate): Sequential(
+                  (0): Linear(in_features=128, out_features=64, bias=True)
+                  (1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+                  (2): GELU(approximate='none')
+                  (3): Linear(in_features=64, out_features=32, bias=True)
+                  (4): GELU(approximate='none')
+                  (5): Linear(in_features=32, out_features=6, bias=True)
+                )
+              )
+              (freq_conv_encoder): Sequential(
+                (0): Conv1d(64, 64, kernel_size=(7,), stride=(1,), padding=(3,), padding_mode=reflect)
+                (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (intermediate): Intermediate(
+              (dense_1): Linear(in_features=64, out_features=256, bias=True)
+              (dense_2): Linear(in_features=256, out_features=64, bias=True)
+              (LayerNorm): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+              (dropout): Dropout(p=0.0, inplace=False)
+            )
+          )
+        )
+      )
+      (freq_conv_encoder): Sequential(
+        (0): Conv1d(64, 64, kernel_size=(7,), stride=(1,), padding=(3,), padding_mode=reflect)
+        (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+      (LayerNorm): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+      (dropout): Dropout(p=0.0, inplace=False)
+    )
+  )
+  (image_experts): ModuleList(
+    (0): CrossModalGlobalFilterBlock(
+      (gfm_encoder): CrossModalGFMEncoder(
+        (layer): ModuleList(
+          (0): CrossModalGFMLayer(
+            (filterlayer): CM_GFMFilterLayer(
+              (out_dropout): Dropout(p=0.4, inplace=False)
+              (LayerNorm): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+              (freq_conv_encoder): Sequential(
+                (0): Conv1d(64, 64, kernel_size=(7,), stride=(1,), padding=(3,), padding_mode=reflect)
+                (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (intermediate): Intermediate(
+              (dense_1): Linear(in_features=64, out_features=256, bias=True)
+              (dense_2): Linear(in_features=256, out_features=64, bias=True)
+              (LayerNorm): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+              (dropout): Dropout(p=0.0, inplace=False)
+            )
+            (dropout): Dropout(p=0.0, inplace=False)
+            (LayerNorm): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+          )
+        )
+      )
+      (freq_conv_encoder): Sequential(
+        (0): Conv1d(64, 64, kernel_size=(7,), stride=(1,), padding=(3,), padding_mode=reflect)
+        (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+      (LayerNorm): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+      (dropout): Dropout(p=0.0, inplace=False)
+    )
+    (1): CrossModalLocalFilterBlock(
+      (lfm_encoder): CrossModalLFMEncoder(
+        (layer): ModuleList(
+          (0): CrossModalLFMLayer(
+            (filterlayer): CM_LFMfilterLayer(
+              (out_dropout): Dropout(p=0.4, inplace=False)
+              (LayerNorm): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+              (LFMgate): LFMGate(
+                (gate): Sequential(
+                  (0): Linear(in_features=128, out_features=64, bias=True)
+                  (1): LayerNorm((64,), eps=1e-05, elementwise_affine=True)
+                  (2): GELU(approximate='none')
+                  (3): Linear(in_features=64, out_features=32, bias=True)
+                  (4): GELU(approximate='none')
+                  (5): Linear(in_features=32, out_features=6, bias=True)
+                )
+              )
+              (freq_conv_encoder): Sequential(
+                (0): Conv1d(64, 64, kernel_size=(7,), stride=(1,), padding=(3,), padding_mode=reflect)
+                (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+              )
+            )
+            (intermediate): Intermediate(
+              (dense_1): Linear(in_features=64, out_features=256, bias=True)
+              (dense_2): Linear(in_features=256, out_features=64, bias=True)
+              (LayerNorm): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+              (dropout): Dropout(p=0.0, inplace=False)
+            )
+          )
+        )
+      )
+      (freq_conv_encoder): Sequential(
+        (0): Conv1d(64, 64, kernel_size=(7,), stride=(1,), padding=(3,), padding_mode=reflect)
+        (1): BatchNorm1d(64, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+      )
+      (LayerNorm): LayerNorm((64,), eps=1e-12, elementwise_affine=True)
+      (dropout): Dropout(p=0.0, inplace=False)
+    )
+  )
+  (fuse_gate): Sequential(
+    (0): Linear(in_features=192, out_features=64, bias=True)
+    (1): GELU(approximate='none')
+    (2): Linear(in_features=64, out_features=1, bias=True)
+  )
+  (fuse_expert): TransformerEncoder(
+    (layer): ModuleList(
+      (0-1): 2 x TransformerLayer(
+        (multi_head_attention): MultiHeadAttention(
+          (query): Linear(in_features=192, out_features=192, bias=True)
+          (key): Linear(in_features=192, out_features=192, bias=True)
+          (value): Linear(in_features=192, out_features=192, bias=True)
+          (softmax): Softmax(dim=-1)
+          (attn_dropout): Dropout(p=0.5, inplace=False)
+          (dense): Linear(in_features=192, out_features=192, bias=True)
+          (LayerNorm): LayerNorm((192,), eps=1e-12, elementwise_affine=True)
+          (out_dropout): Dropout(p=0.5, inplace=False)
+        )
+        (feed_forward): FeedForward(
+          (dense_1): Linear(in_features=192, out_features=768, bias=True)
+          (dense_2): Linear(in_features=768, out_features=192, bias=True)
+          (LayerNorm): LayerNorm((192,), eps=1e-12, elementwise_affine=True)
+          (dropout): Dropout(p=0.5, inplace=False)
+        )
+      )
+    )
+  )
+  (mm_position_embedding): Embedding(50, 192)
+  (mm_layer_norm): LayerNorm((192,), eps=1e-12, elementwise_affine=True)
+  (mm_input_dropout): Dropout(p=0.5, inplace=False)
+  (mapping_IS_MLP_mu): Sequential(
+    (0): Linear(in_features=23034, out_features=64, bias=True)
+    (1): SiLU()
+    (2): Linear(in_features=64, out_features=1, bias=True)
+  )
+  (mapping_IS_MLP_sigma): Sequential(
+    (0): Linear(in_features=23034, out_features=64, bias=True)
+    (1): SiLU()
+    (2): Linear(in_features=64, out_features=1, bias=True)
+  )
+  (mapping_T_MLP_mu): Sequential(
+    (0): Linear(in_features=23034, out_features=64, bias=True)
+    (1): SiLU()
+    (2): Linear(in_features=64, out_features=1, bias=True)
+  )
+  (mapping_T_MLP_sigma): Sequential(
+    (0): Linear(in_features=23034, out_features=64, bias=True)
+    (1): SiLU()
+    (2): Linear(in_features=64, out_features=1, bias=True)
+  )
+  (adaIN): AdaIN()
+  (text_proj): Linear(in_features=768, out_features=64, bias=True)
+  (image_proj): Linear(in_features=512, out_features=64, bias=True)
+  (text_embedding_table): Embedding(23034, 768, padding_idx=0)
+  (image_embedding_table): Embedding(23034, 512, padding_idx=0)
+)
+2026-06-09 22:44:00 INFO     Start training...
+2026-06-09 22:44:14 INFO     ----------------------------------------------------------------------------Epoch 1----------------------------------------------------------------------------
+2026-06-09 22:44:14 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:44:14 INFO     Training Time :[14.6 s]	Training Loss = 10.7022
+2026-06-09 22:44:16 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.1829
+2026-06-09 22:44:16 INFO     hit@5:0.0175	hit@10:0.0300	hit@20:0.0494	hit@50:0.0871	ndcg@5:0.0108	ndcg@10:0.0148	ndcg@20:0.0197	ndcg@50:0.0271	mrr@5:0.0086	mrr@10:0.0103	mrr@20:0.0116	mrr@50:0.0128	
+2026-06-09 22:44:30 INFO     ----------------------------------------------------------------------------Epoch 2----------------------------------------------------------------------------
+2026-06-09 22:44:30 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:44:30 INFO     Training Time :[14.0 s]	Training Loss = 10.1451
+2026-06-09 22:44:32 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.4211
+2026-06-09 22:44:32 INFO     hit@5:0.0234	hit@10:0.0381	hit@20:0.0589	hit@50:0.1022	ndcg@5:0.0148	ndcg@10:0.0195	ndcg@20:0.0247	ndcg@50:0.0332	mrr@5:0.0119	mrr@10:0.0139	mrr@20:0.0153	mrr@50:0.0166	
+2026-06-09 22:44:46 INFO     ----------------------------------------------------------------------------Epoch 3----------------------------------------------------------------------------
+2026-06-09 22:44:46 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:44:46 INFO     Training Time :[13.8 s]	Training Loss = 9.9747
+2026-06-09 22:44:48 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.4571
+2026-06-09 22:44:48 INFO     hit@5:0.0252	hit@10:0.0414	hit@20:0.0652	hit@50:0.1094	ndcg@5:0.0158	ndcg@10:0.0210	ndcg@20:0.0270	ndcg@50:0.0357	mrr@5:0.0127	mrr@10:0.0149	mrr@20:0.0165	mrr@50:0.0179	
+2026-06-09 22:45:02 INFO     ----------------------------------------------------------------------------Epoch 4----------------------------------------------------------------------------
+2026-06-09 22:45:02 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:45:02 INFO     Training Time :[13.9 s]	Training Loss = 9.9179
+2026-06-09 22:45:04 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.2398
+2026-06-09 22:45:04 INFO     hit@5:0.0271	hit@10:0.0453	hit@20:0.0701	hit@50:0.1170	ndcg@5:0.0171	ndcg@10:0.0229	ndcg@20:0.0291	ndcg@50:0.0384	mrr@5:0.0138	mrr@10:0.0162	mrr@20:0.0179	mrr@50:0.0193	
+2026-06-09 22:45:18 INFO     ----------------------------------------------------------------------------Epoch 5----------------------------------------------------------------------------
+2026-06-09 22:45:18 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:45:18 INFO     Training Time :[13.8 s]	Training Loss = 9.8738
+2026-06-09 22:45:19 INFO     Evaluation Time:[1.9 s]	  Eval Loss   = 9.2876
+2026-06-09 22:45:19 INFO     hit@5:0.0273	hit@10:0.0450	hit@20:0.0694	hit@50:0.1178	ndcg@5:0.0171	ndcg@10:0.0228	ndcg@20:0.0289	ndcg@50:0.0385	mrr@5:0.0138	mrr@10:0.0161	mrr@20:0.0178	mrr@50:0.0193	
+2026-06-09 22:45:19 INFO     EarlyStopping Counter: 1 out of 10
+2026-06-09 22:45:33 INFO     ----------------------------------------------------------------------------Epoch 6----------------------------------------------------------------------------
+2026-06-09 22:45:33 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:45:33 INFO     Training Time :[13.8 s]	Training Loss = 9.8296
+2026-06-09 22:45:35 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.0809
+2026-06-09 22:45:35 INFO     hit@5:0.0298	hit@10:0.0480	hit@20:0.0733	hit@50:0.1231	ndcg@5:0.0187	ndcg@10:0.0246	ndcg@20:0.0309	ndcg@50:0.0408	mrr@5:0.0151	mrr@10:0.0175	mrr@20:0.0192	mrr@50:0.0208	
+2026-06-09 22:45:49 INFO     ----------------------------------------------------------------------------Epoch 7----------------------------------------------------------------------------
+2026-06-09 22:45:49 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:45:49 INFO     Training Time :[13.9 s]	Training Loss = 9.7859
+2026-06-09 22:45:51 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.0886
+2026-06-09 22:45:51 INFO     hit@5:0.0304	hit@10:0.0478	hit@20:0.0736	hit@50:0.1233	ndcg@5:0.0191	ndcg@10:0.0247	ndcg@20:0.0312	ndcg@50:0.0410	mrr@5:0.0154	mrr@10:0.0177	mrr@20:0.0195	mrr@50:0.0210	
+2026-06-09 22:46:05 INFO     ----------------------------------------------------------------------------Epoch 8----------------------------------------------------------------------------
+2026-06-09 22:46:05 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:46:05 INFO     Training Time :[13.8 s]	Training Loss = 9.7423
+2026-06-09 22:46:07 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.0266
+2026-06-09 22:46:07 INFO     hit@5:0.0307	hit@10:0.0496	hit@20:0.0753	hit@50:0.1263	ndcg@5:0.0194	ndcg@10:0.0255	ndcg@20:0.0319	ndcg@50:0.0420	mrr@5:0.0157	mrr@10:0.0182	mrr@20:0.0200	mrr@50:0.0216	
+2026-06-09 22:46:21 INFO     ----------------------------------------------------------------------------Epoch 9----------------------------------------------------------------------------
+2026-06-09 22:46:21 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:46:21 INFO     Training Time :[14.0 s]	Training Loss = 9.6917
+2026-06-09 22:46:23 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.0221
+2026-06-09 22:46:23 INFO     hit@5:0.0313	hit@10:0.0497	hit@20:0.0772	hit@50:0.1278	ndcg@5:0.0199	ndcg@10:0.0258	ndcg@20:0.0327	ndcg@50:0.0427	mrr@5:0.0161	mrr@10:0.0186	mrr@20:0.0204	mrr@50:0.0220	
+2026-06-09 22:46:37 INFO     ----------------------------------------------------------------------------Epoch 10----------------------------------------------------------------------------
+2026-06-09 22:46:37 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:46:37 INFO     Training Time :[13.8 s]	Training Loss = 9.6393
+2026-06-09 22:46:39 INFO     Evaluation Time:[1.9 s]	  Eval Loss   = 9.0081
+2026-06-09 22:46:39 INFO     hit@5:0.0321	hit@10:0.0506	hit@20:0.0777	hit@50:0.1291	ndcg@5:0.0206	ndcg@10:0.0265	ndcg@20:0.0334	ndcg@50:0.0435	mrr@5:0.0169	mrr@10:0.0193	mrr@20:0.0211	mrr@50:0.0228	
+2026-06-09 22:46:53 INFO     ----------------------------------------------------------------------------Epoch 11----------------------------------------------------------------------------
+2026-06-09 22:46:53 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:46:53 INFO     Training Time :[13.8 s]	Training Loss = 9.5891
+2026-06-09 22:46:54 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.002
+2026-06-09 22:46:54 INFO     hit@5:0.0320	hit@10:0.0520	hit@20:0.0793	hit@50:0.1310	ndcg@5:0.0205	ndcg@10:0.0270	ndcg@20:0.0338	ndcg@50:0.0441	mrr@5:0.0168	mrr@10:0.0194	mrr@20:0.0213	mrr@50:0.0229	
+2026-06-09 22:47:08 INFO     ----------------------------------------------------------------------------Epoch 12----------------------------------------------------------------------------
+2026-06-09 22:47:08 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:47:08 INFO     Training Time :[13.9 s]	Training Loss = 9.5353
+2026-06-09 22:47:10 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.0334
+2026-06-09 22:47:10 INFO     hit@5:0.0330	hit@10:0.0526	hit@20:0.0793	hit@50:0.1304	ndcg@5:0.0213	ndcg@10:0.0276	ndcg@20:0.0343	ndcg@50:0.0444	mrr@5:0.0175	mrr@10:0.0201	mrr@20:0.0219	mrr@50:0.0235	
+2026-06-09 22:47:24 INFO     ----------------------------------------------------------------------------Epoch 13----------------------------------------------------------------------------
+2026-06-09 22:47:24 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:47:24 INFO     Training Time :[13.8 s]	Training Loss = 9.4800
+2026-06-09 22:47:26 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.0354
+2026-06-09 22:47:26 INFO     hit@5:0.0318	hit@10:0.0521	hit@20:0.0787	hit@50:0.1293	ndcg@5:0.0205	ndcg@10:0.0271	ndcg@20:0.0337	ndcg@50:0.0437	mrr@5:0.0168	mrr@10:0.0195	mrr@20:0.0213	mrr@50:0.0229	
+2026-06-09 22:47:26 INFO     EarlyStopping Counter: 1 out of 10
+2026-06-09 22:47:40 INFO     ----------------------------------------------------------------------------Epoch 14----------------------------------------------------------------------------
+2026-06-09 22:47:40 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:47:40 INFO     Training Time :[13.9 s]	Training Loss = 9.4281
+2026-06-09 22:47:41 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.0272
+2026-06-09 22:47:41 INFO     hit@5:0.0333	hit@10:0.0525	hit@20:0.0787	hit@50:0.1298	ndcg@5:0.0217	ndcg@10:0.0279	ndcg@20:0.0345	ndcg@50:0.0446	mrr@5:0.0179	mrr@10:0.0204	mrr@20:0.0222	mrr@50:0.0238	
+2026-06-09 22:47:56 INFO     ----------------------------------------------------------------------------Epoch 15----------------------------------------------------------------------------
+2026-06-09 22:47:56 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:47:56 INFO     Training Time :[13.9 s]	Training Loss = 9.3776
+2026-06-09 22:47:57 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.0646
+2026-06-09 22:47:57 INFO     hit@5:0.0327	hit@10:0.0528	hit@20:0.0793	hit@50:0.1288	ndcg@5:0.0210	ndcg@10:0.0274	ndcg@20:0.0341	ndcg@50:0.0439	mrr@5:0.0172	mrr@10:0.0198	mrr@20:0.0216	mrr@50:0.0232	
+2026-06-09 22:47:57 INFO     EarlyStopping Counter: 1 out of 10
+2026-06-09 22:48:11 INFO     ----------------------------------------------------------------------------Epoch 16----------------------------------------------------------------------------
+2026-06-09 22:48:11 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:48:11 INFO     Training Time :[13.9 s]	Training Loss = 9.3289
+2026-06-09 22:48:13 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.1078
+2026-06-09 22:48:13 INFO     hit@5:0.0335	hit@10:0.0516	hit@20:0.0788	hit@50:0.1265	ndcg@5:0.0215	ndcg@10:0.0273	ndcg@20:0.0342	ndcg@50:0.0436	mrr@5:0.0176	mrr@10:0.0200	mrr@20:0.0218	mrr@50:0.0234	
+2026-06-09 22:48:13 INFO     EarlyStopping Counter: 2 out of 10
+2026-06-09 22:48:27 INFO     ----------------------------------------------------------------------------Epoch 17----------------------------------------------------------------------------
+2026-06-09 22:48:27 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:48:27 INFO     Training Time :[13.8 s]	Training Loss = 9.2844
+2026-06-09 22:48:28 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.1157
+2026-06-09 22:48:28 INFO     hit@5:0.0325	hit@10:0.0505	hit@20:0.0786	hit@50:0.1264	ndcg@5:0.0211	ndcg@10:0.0269	ndcg@20:0.0339	ndcg@50:0.0434	mrr@5:0.0174	mrr@10:0.0197	mrr@20:0.0216	mrr@50:0.0231	
+2026-06-09 22:48:28 INFO     EarlyStopping Counter: 3 out of 10
+2026-06-09 22:48:42 INFO     ----------------------------------------------------------------------------Epoch 18----------------------------------------------------------------------------
+2026-06-09 22:48:42 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:48:42 INFO     Training Time :[13.9 s]	Training Loss = 9.2367
+2026-06-09 22:48:44 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.129
+2026-06-09 22:48:44 INFO     hit@5:0.0324	hit@10:0.0521	hit@20:0.0790	hit@50:0.1259	ndcg@5:0.0212	ndcg@10:0.0275	ndcg@20:0.0343	ndcg@50:0.0436	mrr@5:0.0176	mrr@10:0.0201	mrr@20:0.0220	mrr@50:0.0234	
+2026-06-09 22:48:44 INFO     EarlyStopping Counter: 4 out of 10
+2026-06-09 22:48:58 INFO     ----------------------------------------------------------------------------Epoch 19----------------------------------------------------------------------------
+2026-06-09 22:48:58 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:48:58 INFO     Training Time :[14.0 s]	Training Loss = 9.1902
+2026-06-09 22:49:00 INFO     Evaluation Time:[1.9 s]	  Eval Loss   = 9.1571
+2026-06-09 22:49:00 INFO     hit@5:0.0328	hit@10:0.0519	hit@20:0.0795	hit@50:0.1257	ndcg@5:0.0214	ndcg@10:0.0275	ndcg@20:0.0345	ndcg@50:0.0436	mrr@5:0.0176	mrr@10:0.0202	mrr@20:0.0220	mrr@50:0.0235	
+2026-06-09 22:49:00 INFO     EarlyStopping Counter: 5 out of 10
+2026-06-09 22:49:14 INFO     ----------------------------------------------------------------------------Epoch 20----------------------------------------------------------------------------
+2026-06-09 22:49:14 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:49:14 INFO     Training Time :[13.9 s]	Training Loss = 9.1443
+2026-06-09 22:49:16 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.1836
+2026-06-09 22:49:16 INFO     hit@5:0.0326	hit@10:0.0513	hit@20:0.0786	hit@50:0.1265	ndcg@5:0.0211	ndcg@10:0.0271	ndcg@20:0.0339	ndcg@50:0.0434	mrr@5:0.0173	mrr@10:0.0198	mrr@20:0.0216	mrr@50:0.0231	
+2026-06-09 22:49:16 INFO     EarlyStopping Counter: 6 out of 10
+2026-06-09 22:49:30 INFO     ----------------------------------------------------------------------------Epoch 21----------------------------------------------------------------------------
+2026-06-09 22:49:30 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:49:30 INFO     Training Time :[14.1 s]	Training Loss = 9.1007
+2026-06-09 22:49:31 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.1996
+2026-06-09 22:49:31 INFO     hit@5:0.0325	hit@10:0.0519	hit@20:0.0780	hit@50:0.1258	ndcg@5:0.0208	ndcg@10:0.0270	ndcg@20:0.0336	ndcg@50:0.0431	mrr@5:0.0170	mrr@10:0.0195	mrr@20:0.0213	mrr@50:0.0228	
+2026-06-09 22:49:31 INFO     EarlyStopping Counter: 7 out of 10
+2026-06-09 22:49:45 INFO     ----------------------------------------------------------------------------Epoch 22----------------------------------------------------------------------------
+2026-06-09 22:49:45 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:49:45 INFO     Training Time :[13.9 s]	Training Loss = 9.0566
+2026-06-09 22:49:47 INFO     Evaluation Time:[1.9 s]	  Eval Loss   = 9.2145
+2026-06-09 22:49:47 INFO     hit@5:0.0329	hit@10:0.0509	hit@20:0.0786	hit@50:0.1243	ndcg@5:0.0212	ndcg@10:0.0269	ndcg@20:0.0339	ndcg@50:0.0429	mrr@5:0.0173	mrr@10:0.0197	mrr@20:0.0216	mrr@50:0.0230	
+2026-06-09 22:49:47 INFO     EarlyStopping Counter: 8 out of 10
+2026-06-09 22:50:01 INFO     ----------------------------------------------------------------------------Epoch 23----------------------------------------------------------------------------
+2026-06-09 22:50:01 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:50:01 INFO     Training Time :[13.9 s]	Training Loss = 9.0138
+2026-06-09 22:50:03 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.2744
+2026-06-09 22:50:03 INFO     hit@5:0.0325	hit@10:0.0510	hit@20:0.0779	hit@50:0.1243	ndcg@5:0.0209	ndcg@10:0.0268	ndcg@20:0.0335	ndcg@50:0.0427	mrr@5:0.0170	mrr@10:0.0195	mrr@20:0.0213	mrr@50:0.0227	
+2026-06-09 22:50:03 INFO     EarlyStopping Counter: 9 out of 10
+2026-06-09 22:50:17 INFO     ----------------------------------------------------------------------------Epoch 24----------------------------------------------------------------------------
+2026-06-09 22:50:17 INFO     Memory Usage: Total: 31.84 GB	Used: 25.13 GB	Free: 6.71 GB
+2026-06-09 22:50:17 INFO     Training Time :[14.0 s]	Training Loss = 8.9709
+2026-06-09 22:50:18 INFO     Evaluation Time:[1.7 s]	  Eval Loss   = 9.2946
+2026-06-09 22:50:18 INFO     hit@5:0.0323	hit@10:0.0514	hit@20:0.0765	hit@50:0.1232	ndcg@5:0.0209	ndcg@10:0.0270	ndcg@20:0.0333	ndcg@50:0.0425	mrr@5:0.0171	mrr@10:0.0196	mrr@20:0.0213	mrr@50:0.0228	
+2026-06-09 22:50:18 INFO     EarlyStopping Counter: 10 out of 10
+2026-06-09 22:50:18 INFO     ------------------------------------------------------------------------Best Evaluation------------------------------------------------------------------------
+2026-06-09 22:50:18 INFO     Best Result at Epoch: 14	 Early Stop at Patience: 10
+2026-06-09 22:50:18 INFO     hit@5:0.0333	hit@10:0.0525	hit@20:0.0787	hit@50:0.1298	ndcg@5:0.0217	ndcg@10:0.0279	ndcg@20:0.0345	ndcg@50:0.0446	mrr@5:0.0179	mrr@10:0.0204	mrr@20:0.0222	mrr@50:0.0238	
+2026-06-09 22:50:20 INFO     -----------------------------------------------------------------------------Test Results------------------------------------------------------------------------------
+2026-06-09 22:50:20 INFO     hit@5:0.0284	hit@10:0.0440	hit@20:0.0682	hit@50:0.1155	ndcg@5:0.0182	ndcg@10:0.0232	ndcg@20:0.0293	ndcg@50:0.0386	mrr@5:0.0149	mrr@10:0.0169	mrr@20:0.0185	mrr@50:0.0200	
